@@ -1,5 +1,5 @@
-/* Offline service worker. Build 1798190278. Shell files are precached; the app's files come from the cache filled by shell.js. */
-const SHELL = 'tp-shell-1798190278', META = 'tp-meta';
+/* Offline service worker. Build 1798190713. Shell files are precached; the app's files come from the cache filled by shell.js. */
+const SHELL = 'tp-shell-1798190713', META = 'tp-meta';
 const FILES = ['./', 'install.html', 'shell.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const BASE = new URL('./', self.location).href;
 self.addEventListener('install', e => e.waitUntil((async () => {
