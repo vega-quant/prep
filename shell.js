@@ -77,6 +77,8 @@
     if (!('serviceWorker' in navigator) || !window.caches || !window.DecompressionStream || !crypto.subtle) { err('Questo browser non può salvare l\'app offline. Serve Safari su iOS 16.4 o successivo.'); return; }
     const reg = navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => e);
     const cur = await active();
+    // in Safari on the phone the way to the Home Screen icon must stay visible, also after a download there
+    if (cur && !wantUpdate && isIOS && !standalone) { show('s-home'); $('here').onclick = openApp; return; }
     if (cur && !wantUpdate) { await navigator.serviceWorker.ready; return openApp(); }
     const r = await reg; if (r instanceof Error && !navigator.serviceWorker.controller) { err('Impossibile attivare la modalità offline: ' + r.message); return; }
     $('skip').onclick = $('open').onclick = openApp;

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trading Prep">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#061937">
+<title>Trading Prep</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;background:#061937;color:#1D283A;font:17px/1.5 -apple-system,system-ui,sans-serif}
+main{width:100%;max-width:420px;background:light-dark(#fff,#0F1B30);color:light-dark(#1D283A,#E6EBF3);border-radius:16px;padding:24px}
+h1{font-size:22px;margin:0 0 8px}p{margin:0 0 14px}.muted{color:light-dark(#65758B,#9AA8BC);font-size:15px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;font:inherit;padding:12px;border:1px solid light-dark(#C5CFDC,#3A4A66);border-radius:10px;background:transparent;color:inherit}
+button{width:100%;font:inherit;font-weight:700;margin-top:12px;padding:13px;border:0;border-radius:10px;background:#059669;color:#fff}
+button:disabled{opacity:.6}button.alt{background:none;color:inherit;border:1px solid light-dark(#C5CFDC,#3A4A66)}
+progress{width:100%;height:10px;accent-color:#059669}.err{color:light-dark(#B01010,#FF9090);font-size:15px}
+ol{padding-left:22px;margin:0 0 14px}li{margin-bottom:6px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="box">
+  <section id="s-home">
+    <h1>Prima aggiungila alla schermata Home</h1>
+    <ol><li>In Safari tocca <b>Condividi</b>.</li><li>Scegli <b>Aggiungi alla schermata Home</b>.</li><li>Se vedi <b>Apri come app web</b>, lascialo attivo.</li><li>Apri <b>Trading Prep</b> dalla nuova icona e inserisci lì la password.</li></ol>
+    <p class="muted">L'icona ha una memoria separata da Safari: l'app va scaricata dall'icona, non da qui.</p>
+    <button class="alt" id="here">Usa l'app solo in Safari</button>
+  </section>
+  <form id="s-pass" hidden>
+    <h1>Scarica l'app su questo dispositivo</h1>
+    <p class="muted" id="size"></p>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button id="go">Scarica</button>
+  </form>
+  <section id="s-work" hidden><h1 id="wt">Scarico l'app…</h1><progress id="bar" max="1" value="0"></progress><p class="muted">Tieni aperta questa schermata.</p></section>
+  <section id="s-done" hidden><h1>Pronta anche offline</h1><p>Tutto il contenuto è salvato su questo dispositivo. Da ora si apre anche in modalità aereo.</p><button id="open">Apri Trading Prep</button></section>
+  <p class="err" id="err" role="alert" hidden></p>
+  <button class="alt" id="skip" hidden>Apri la versione già scaricata</button>
+</main>
+<script>if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) location.replace('./'); document.getElementById('here').hidden = true;</script>
+</body>
+</html>
